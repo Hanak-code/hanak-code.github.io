@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Family names here have to match the strings in ring/params.js — nameFont,
+   idxFont and textFont are looked up by name, not imported. */
+
+/* Project names and disciplines. Two real weights, so nameWeight 400 and 500
+   both resolve to a cut rather than a synthesised one. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/Satoshi-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/Satoshi-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Numbers, years and the load counter. */
+@font-face {
+  font-family: "Geist";
+  src: url("/Geist-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The intro heading and the cursor tag are rasterised from Satoshi — see
+   textFont in ring/params.js. */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #fafafa;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+canvas {
+  display: block;
+}
+
+/* The project column. Buttons, so it can be tabbed and clicked; the active
+   one is painted by the ring, not by a transition. */
+.project-index button {
+  opacity: 0.2;
+  transition: opacity 0.2s ease;
+}
+.project-index button[data-active="true"],
+.project-index button:hover,
+.project-index button:focus-visible {
+  opacity: 1;
+}
+
+/* Below the tight breakpoint the ring owns the screen and the column would
+   sit on top of the cards. Kept in the accessibility tree — a screen reader
+   on a phone still needs a way in — but out of sight. */
+@media (max-width: 639px) {
+  .project-index {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* The project reader rises into place rather than cutting. */
+@keyframes project-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-view {
+  animation: project-view-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-view {
+    animation: none;
+  }
+}
