@@ -2,6 +2,8 @@
 
 > 一件以“冰的凝结、融化与流动”为视觉隐喻的实验性交互网页作品。
 
+**线上：<https://hanak-code.github.io>**（GitHub Pages，推 `main` 自动部署）
+
 [![License: MIT](https://img.shields.io/badge/代码许可-MIT-black.svg)](LICENSE)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![Three.js](https://img.shields.io/badge/Three.js-r185-black)
