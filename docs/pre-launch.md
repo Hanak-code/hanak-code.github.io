@@ -2,6 +2,8 @@
 
 面向本次（2026-12-06）那一轮修复。分三部分：**必须由你决定或替换的**、**已经改完待复核的**、**部署与上线后验证**。
 
+> 已上线：<https://hanak-code.github.io>（仓库 `Hanak-code/hanak-code.github.io`，推 `main` 由 GitHub Actions 自动构建部署）。下方「必须处理」里域名与字体两项已在部署时处理，其余仍待你确认。
+
 ---
 
 ## 一、上线前必须处理（阻塞）
@@ -9,8 +11,8 @@
 这几项不是代码问题，是内容和授权问题，只有你能决定。
 
 - [ ] **站点名字**：`app/site.js` 第一行现在是 `Hanak-code`，取自本机 git 配置，不一定是你想展示的名字。改这一处，浏览器标题、分享卡片、favicon 语境会一起变。
-- [ ] **真实域名**：`app/site.js` 里的 `url` 是占位符 `https://hanak-code.example`。canonical、`og:url`、sitemap 都由它生成，不改的话分享出去的链接指向一个不存在的域名。
-- [ ] **字体授权**：`public/ppneuemontreal-book.otf` 是 PP Neue Montreal，**商业字体，仓库里这份只允许本地评估**。公开上线前要么购买授权，要么换成可商用字体（Satoshi 已经是 Fontshare 免费授权，Geist 是 OFL）。
+- [x] ~~真实域名~~：已设为 `https://hanak-code.github.io`。若以后绑自定义域名，改 `app/site.js` 的 `url` 并在仓库 Settings → Pages 里填 CNAME。
+- [x] ~~字体授权~~：标题字体已换成 Satoshi，`ppneuemontreal-book.otf` 已从仓库删除，现在只剩 Satoshi（Fontshare）与 Geist（OFL）两种可再分发字体。
 - [ ] **作品素材授权**：7 个项目的图片均由你提供，确认自己有权公开展示；CeraVe / 张凌赫那组属于品牌方素材，商用前需要确认使用范围。
 - [ ] **智写 AI 长图**：源文件 `介绍页.png` 是 2395×32768，**导出工具在 32768px 处就截断了**，最后一屏是半截的。要补全需要重新导出。
 - [ ] **联系方式**：`app/site.js` 里留了 `email: ""`，站点目前没有任何「关于 / 联系」入口。作品集通常需要一个。
