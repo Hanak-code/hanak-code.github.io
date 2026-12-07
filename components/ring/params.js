@@ -115,7 +115,7 @@ export function defaultParams() {
     pickEase: "power3.inOut",
 
     // -- the intro heading, in the scene ---------------------------------
-    text: "ICE WORKS",
+    text: "HANK WORK",
     textSize: 41,
     textFont: "Satoshi", // free licence; the heading is rasterised from this
     textWeight: 400,
