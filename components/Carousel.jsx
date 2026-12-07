@@ -96,15 +96,9 @@ export default function Carousel() {
     }
   }, [active]);
   const closeProject = useCallback(() => {
-    const i = activeRef.current;
     setActive(null);
-    // Hand the focus back to the column, so a keyboard visitor lands on the
-    // project they were just reading rather than at the top of the document.
-    if (i !== null) {
-      requestAnimationFrame(() => {
-        itemsRef.current[i]?.focus({ preventScroll: true });
-      });
-    }
+    // No focus target to hand back to: the column is not made of controls.
+    // The reader puts focus where it came from on unmount.
   }, []);
   const containerRef = useRef(null);
   const listRef = useRef(null);
@@ -1600,10 +1594,11 @@ export default function Carousel() {
           drawing, and the project list below is the interface. */}
       <div ref={containerRef} aria-hidden="true" className="fixed inset-0 touch-none" />
 
-      {/* Real controls, not a painted legend. Before this the column was a
-          pointer-events-none list that looked clickable and was not, and the
-          page had no focusable element at all — a keyboard or screen-reader
-          visitor could not open a single project. Sized from styleMeta, not a
+      {/* An index, not a menu: the names are set in the page, they are not
+          controls. Nothing here takes the pointer, so a drag that starts on
+          the column still turns the ring. Keyboard access lives on the ring
+          itself — arrows step a slot, Enter opens — which is why removing the
+          click does not take anything away. Sized from styleMeta, not a
           class, so it takes the narrow bump with every other label. */}
       <nav
         ref={listRef}
@@ -1611,24 +1606,20 @@ export default function Carousel() {
         style={{
           fontFamily: '"Satoshi", ui-sans-serif, system-ui, sans-serif',
         }}
-        className="project-index fixed right-[12vw] top-[2.4vh] z-20 text-right leading-[1.4] tracking-[0.01em] text-[#0a0a0a] opacity-0"
+        className="project-index pointer-events-none fixed right-[12vw] top-[2.4vh] z-20 text-right leading-[1.4] tracking-[0.01em] text-[#0a0a0a] opacity-0"
       >
         <ol className="flex flex-col items-end">
           {PROJECTS.map((p, i) => (
-            <li key={p.slug}>
-              <button
-                type="button"
-                ref={(el) => {
-                  itemsRef.current[i] = el;
-                }}
-                onClick={() => setActive(i)}
-                // No transition, deliberately: the colour turns over the moment
-                // the ring passes the halfway point between two slots.
-                data-active="false"
-                className="cursor-pointer appearance-none border-0 bg-transparent p-0 text-right text-[inherit] font-[inherit] leading-[inherit] tracking-[inherit] text-inherit transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:underline focus-visible:decoration-1 focus-visible:underline-offset-4 focus-visible:outline-none"
-              >
-                {p.name}
-              </button>
+            <li
+              key={p.slug}
+              ref={(el) => {
+                itemsRef.current[i] = el;
+              }}
+              // No transition, deliberately: the colour turns over the moment
+              // the ring passes the halfway point between two slots.
+              data-active="false"
+            >
+              {p.name}
             </li>
           ))}
         </ol>

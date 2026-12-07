@@ -46,21 +46,19 @@ canvas {
   display: block;
 }
 
-/* The project column. Buttons, so it can be tabbed and clicked; the active
-   one is painted by the ring, not by a transition. */
-.project-index button {
+/* The project column. Plain text: the ring paints which one is current, and
+   the column is read, not clicked. No hover or focus states — nothing here is
+   a control, so nothing here should look like one. */
+.project-index li {
   opacity: 0.2;
-  transition: opacity 0.2s ease;
 }
-.project-index button[data-active="true"],
-.project-index button:hover,
-.project-index button:focus-visible {
+.project-index li[data-active="true"] {
   opacity: 1;
 }
 
 /* Below the tight breakpoint the ring owns the screen and the column would
    sit on top of the cards. Kept in the accessibility tree — a screen reader
-   on a phone still needs a way in — but out of sight. */
+   on a phone still needs to hear what is in the ring — but out of sight. */
 @media (max-width: 639px) {
   .project-index {
     position: absolute;
